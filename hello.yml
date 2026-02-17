@@ -1,0 +1,13 @@
+---
+- name: Hello World Local Test
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Print a message
+      debug:
+        msg: "The Runner found the playbook and executed it successfully!"
+
+    - name: Create a local file on the target
+      copy:
+        content: "Hello from Semaphore OSS"
+        dest: /tmp/semaphore_test.txt
